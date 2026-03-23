@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circles — Partner Onboarding Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1433;
+    --ink-soft: #4a3f6b;
+    --cream: #fdf8f2;
+    --peach: #f5ede4;
+    --orange: #e8602c;
+    --purple: #3d2b8e;
+    --purple-mid: #6650c8;
+    --purple-light: #e8e4fc;
+    --white: #ffffff;
+    --border: rgba(26,20,51,0.1);
+    --success: #1a7a4a;
+    --success-bg: #eaf5ef;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  h1,h2,h3 { font-family: 'Syne', sans-serif; line-height: 1.1; }
+  p { color: var(--ink-soft); font-weight: 300; }
+
+  .container { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink); padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+    color: var(--white); text-decoration: none;
+  }
+  .logo-mark {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--orange); position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-mark::after {
+    content: ''; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--ink); position: absolute;
+  }
+  .header-badge {
+    font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--orange); background: rgba(232,96,44,0.15);
+    padding: 0.3rem 0.8rem; border-radius: 100px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    padding: 4rem 1.5rem 3.5rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 120%, rgba(102,80,200,0.35) 0%, transparent 70%);
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800;
+    letter-spacing: -0.03em; color: var(--white);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(255,255,255,0.65);
+    max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.7;
+  }
+  .hero-cta {
+    background: var(--orange); color: var(--white);
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+    padding: 0.9rem 2.2rem; border-radius: 100px; text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 24px rgba(232,96,44,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(232,96,44,0.5); }
+  .hero-note { margin-top: 1rem; font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+
+  /* ── STATS ── */
+  .stats {
+    background: var(--peach);
+    border-bottom: 1px solid var(--border);
+    padding: 1.75rem 1.5rem;
+  }
+  .stats-inner {
+    max-width: 760px; margin: 0 auto;
+    display: flex; gap: 0; flex-wrap: wrap;
+  }
+  .stat {
+    flex: 1; min-width: 140px;
+    padding: 0 1.5rem;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat:first-child { padding-left: 0; }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 1.7rem; font-weight: 800;
+    color: var(--ink); line-height: 1;
+  }
+  .stat-lbl { font-size: 0.75rem; color: var(--ink-soft); margin-top: 0.25rem; }
+
+  /* ── SECTION WRAPPER ── */
+  .section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+  .section:last-of-type { border-bottom: none; }
+  .section-tag {
+    font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em; color: var(--orange);
+    margin-bottom: 0.6rem;
+  }
+  .section h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700;
+    letter-spacing: -0.02em; margin-bottom: 1rem;
+  }
+  .section-intro { font-size: 1rem; max-width: 580px; line-height: 1.75; margin-bottom: 2.5rem; }
+
+  /* ── WHO IT'S FOR ── */
+  .audience-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .audience-card {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .audience-card:hover { border-color: var(--purple-mid); transform: translateY(-2px); }
+  .audience-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .audience-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .audience-card p { font-size: 0.85rem; line-height: 1.55; }
+
+  /* ── MODELS ── */
+  .models-list { display: flex; flex-direction: column; gap: 1px; }
+  .model-row {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 1.25rem 1.5rem;
+    display: flex; align-items: flex-start; gap: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .model-pill {
+    flex-shrink: 0; padding: 0.3rem 0.9rem; border-radius: 100px;
+    font-family: 'Syne', sans-serif; font-size: 0.75rem; font-weight: 700;
+    white-space: nowrap; margin-top: 0.1rem;
+  }
+  .pill-purple { background: var(--purple-light); color: var(--purple); }
+  .pill-orange { background: rgba(232,96,44,0.12); color: var(--orange); }
+  .pill-green { background: rgba(26,122,74,0.1); color: var(--success); }
+  .model-text h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .model-text p { font-size: 0.85rem; line-height: 1.55; }
+
+  /* ── WHAT YOU GET ── */
+  .perks-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+  }
+  .perk {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 1.1rem;
+  }
+  .perk-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--orange); margin-top: 0.45rem; flex-shrink: 0;
+  }
+  .perk span { font-size: 0.88rem; color: var(--ink); line-height: 1.5; }
+
+  /* ── LEAD FORM ── */
+  .form-section {
+    background: var(--ink); padding: 4rem 1.5rem;
+    position: relative; overflow: hidden;
+  }
+  .form-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 100% 0%, rgba(102,80,200,0.25) 0%, transparent 60%);
+  }
+  .form-inner { position: relative; z-index: 1; max-width: 580px; margin: 0 auto; }
+  .form-inner .section-tag { color: var(--orange); }
+  .form-inner h2 { color: var(--white); margin-bottom: 0.75rem; }
+  .form-inner > p { color: rgba(255,255,255,0.55); margin-bottom: 2rem; font-size: 0.95rem; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  label {
+    font-size: 0.78rem; font-weight: 500; font-family: 'Syne', sans-serif;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.45);
+  }
+  input, select, textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    color: var(--white); width: 100%;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.25); }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--orange); background: rgba(255,255,255,0.1);
+  }
+  select { cursor: pointer; }
+  select option { background: var(--ink); color: var(--white); }
+  textarea { resize: vertical; min-height: 90px; }
+
+  .form-type-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem;
+    grid-column: 1 / -1;
+  }
+  .type-btn {
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 10px; padding: 0.7rem 0.5rem;
+    text-align: center; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 400;
+    color: rgba(255,255,255,0.5); background: transparent;
+    transition: all 0.15s;
+  }
+  .type-btn:hover { border-color: rgba(255,255,255,0.35); color: rgba(255,255,255,0.75); }
+  .type-btn.selected {
+    border-color: var(--orange); background: rgba(232,96,44,0.12);
+    color: var(--white);
+  }
+  .type-btn-icon { font-size: 1.2rem; display: block; margin-bottom: 0.3rem; }
+
+  .submit-btn {
+    width: 100%; background: var(--orange); color: var(--white);
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+    border: none; border-radius: 100px; padding: 1rem;
+    cursor: pointer; margin-top: 0.5rem;
+    box-shadow: 0 4px 20px rgba(232,96,44,0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,96,44,0.45); }
+  .form-footnote {
+    text-align: center; margin-top: 1rem;
+    font-size: 0.78rem; color: rgba(255,255,255,0.3);
+  }
+
+  /* ── SUCCESS STATE ── */
+  .success-state {
+    display: none; text-align: center; padding: 2rem 0;
+  }
+  .success-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(26,122,74,0.2); border: 2px solid rgba(26,122,74,0.4);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem; font-size: 1.6rem;
+  }
+  .success-state h3 {
+    font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700;
+    color: var(--white); margin-bottom: 0.75rem;
+  }
+  .success-state p { color: rgba(255,255,255,0.5); font-size: 0.9rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 1.5rem; text-align: center;
+    font-size: 0.78rem; color: rgba(255,255,255,0.3);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade { animation: fadeUp 0.5s ease both; }
+  .d1 { animation-delay: 0.05s; }
+  .d2 { animation-delay: 0.15s; }
+  .d3 { animation-delay: 0.25s; }
+
+  @media (max-width: 520px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-type-grid { grid-template-columns: 1fr 1fr; }
+    .stats-inner { gap: 1rem; }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); padding: 0.5rem 0; }
+    .stat:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-mark"></div>
+    Circles
+  </a>
+  <span class="header-badge">Community Pilot Program</span>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner fade d1">
+    <h1>Bring <em>community money</em><br>to your space.</h1>
+    <p class="hero-sub">Circles is social money built on Gnosis Chain. We're onboarding communities, coworking spaces, and event organizers into our pilot program. Setup is free. We handle everything.</p>
+    <a href="#apply" class="hero-cta">Apply for a pilot spot →</a>
+    <p class="hero-note">No crypto knowledge needed · We set up everything · 48h response</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num">10k+</div>
+      <div class="stat-lbl">Active members</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">48 CRC</div>
+      <div class="stat-lbl">Free starter grant per user</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1 scan</div>
+      <div class="stat-lbl">To join and pay</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Free</div>
+      <div class="stat-lbl">For pilot partners</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO IT'S FOR -->
+<div style="background:var(--white);">
+  <div class="container">
+    <div class="section">
+      <div class="section-tag">Who it's for</div>
+      <h2>Built for spaces that<br>build communities.</h2>
+      <p class="section-intro">If you bring people together regularly, you're a fit. The Circles pilot is designed for three types of spaces — and we customize the setup for each.</p>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="audience-icon" style="background:var(--purple-light);">🏢</div>
+          <h3>Coworking Spaces</h3>
+          <p>Let members use CRC for day passes, hot desks, or meeting rooms. No crypto setup on your end.</p>
+        </div>
+        <div class="audience-card">
+          <div class="audience-icon" style="background:rgba(232,96,44,0.1);">🎪</div>
+          <h3>Event Organizers</h3>
+          <p>Run CRC tipping at your events. Visitors join Circles on the spot and tip artists, staff, or the space.</p>
+        </div>
+        <div class="audience-card">
+          <div class="audience-icon" style="background:rgba(26,122,74,0.1);">🌱</div>
+          <h3>Community Hubs</h3>
+          <p>Activate your community with social money. Members earn, spend, and tip — all within your group.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODELS -->
+<div style="background:var(--cream);">
+  <div class="container">
+    <div class="section">
+      <div class="section-tag">Activation models</div>
+      <h2>Pick what fits.<br>We'll configure the rest.</h2>
+      <p class="section-intro">Three ways to integrate CRC into your space. You choose the model that fits — we build and ship everything you need.</p>
+      <div class="models-list">
+        <div class="model-row">
+          <span class="model-pill pill-purple">Day Pass</span>
+          <div class="model-text">
+            <h3>Accept CRC for workspace access</h3>
+            <p>Members pay day passes in CRC. No crypto held, no tax event — works like a discount. Best for coworking spaces and member venues.</p>
+          </div>
+        </div>
+        <div class="model-row">
+          <span class="model-pill pill-orange">Tip via CRC</span>
+          <div class="model-text">
+            <h3>Community tipping with a monthly lottery</h3>
+            <p>Visitors tip in CRC. Tips pool across participating spaces — one space wins the full monthly pot. Best for events, galleries, and hospitality.</p>
+          </div>
+        </div>
+        <div class="model-row">
+          <span class="model-pill pill-green">Buy with CRC</span>
+          <div class="model-text">
+            <h3>Sell coffee, merch, or experiences</h3>
+            <p>Set CRC prices for what you sell. Optional member discounts. One scan at checkout — confirmed on Gnosis Chain automatically.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT YOU GET -->
+<div style="background:var(--white);">
+  <div class="container">
+    <div class="section">
+      <div class="section-tag">What's included</div>
+      <h2>We handle the setup.<br>You run the space.</h2>
+      <p class="section-intro">Every pilot partner gets a full kit. There's nothing to configure, no wallet to manage, and no technical knowledge required.</p>
+      <div class="perks-grid">
+        <div class="perk"><div class="perk-dot"></div><span>Custom magic link with 48 CRC starter grant per member</span></div>
+        <div class="perk"><div class="perk-dot"></div><span>QR code set configured for your space</span></div>
+        <div class="perk"><div class="perk-dot"></div><span>Rollup banner and QR stands shipped to you</span></div>
+        <div class="perk"><div class="perk-dot"></div><span>Group wallet on Gnosis Chain — no management needed</span></div>
+        <div class="perk"><div class="perk-dot"></div><span>Real-time dashboard to track activity</span></div>
+        <div class="perk"><div class="perk-dot"></div><span>30-minute setup call with the Circles team</span></div>
+        <div class="perk"><div class="perk-dot"></div><span>Staff briefing script and day-of support</span></div>
+        <div class="perk"><div class="perk-dot"></div><span>Dedicated contact throughout your pilot</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEAD FORM -->
+<section class="form-section" id="apply">
+  <div class="form-inner">
+    <div class="section-tag">Apply now</div>
+    <h2>Let's build your pilot.</h2>
+    <p>Tell us about your space. We'll reach out within 48 hours with a custom setup plan — no commitment needed.</p>
+
+    <div id="form-wrap">
+      <form id="pilot-form" onsubmit="handleSubmit(event)">
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Your name</label>
+            <input type="text" name="name" placeholder="Anna Schmidt" required>
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="anna@yourspace.de" required>
+          </div>
+
+          <div class="form-group">
+            <label>Space or organization name</label>
+            <input type="text" name="space" placeholder="Kreuzberg Studio" required>
+          </div>
+
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" name="city" placeholder="Berlin">
+          </div>
+
+          <div class="form-group full">
+            <label>What type of space?</label>
+            <div class="form-type-grid" id="type-grid">
+              <button type="button" class="type-btn" onclick="selectType(this, 'coworking')">
+                <span class="type-btn-icon">🏢</span>Coworking
+              </button>
+              <button type="button" class="type-btn" onclick="selectType(this, 'events')">
+                <span class="type-btn-icon">🎪</span>Events
+              </button>
+              <button type="button" class="type-btn" onclick="selectType(this, 'community')">
+                <span class="type-btn-icon">🌱</span>Community hub
+              </button>
+              <button type="button" class="type-btn" onclick="selectType(this, 'cafe')">
+                <span class="type-btn-icon">☕</span>Café / bar
+              </button>
+              <button type="button" class="type-btn" onclick="selectType(this, 'gallery')">
+                <span class="type-btn-icon">🎨</span>Gallery
+              </button>
+              <button type="button" class="type-btn" onclick="selectType(this, 'other')">
+                <span class="type-btn-icon">✦</span>Other
+              </button>
+            </div>
+            <input type="hidden" name="type" id="type-input">
+          </div>
+
+          <div class="form-group full">
+            <label>Anything you'd like us to know? (optional)</label>
+            <textarea name="notes" placeholder="Tell us about your community, an upcoming event, or what model you're most interested in..."></textarea>
+          </div>
+
+          <div class="form-group full">
+            <button type="submit" class="submit-btn">Apply for a pilot spot →</button>
+          </div>
+
+        </div>
+      </form>
+      <p class="form-footnote">No commitment · Free for pilot partners · We respond within 48 hours</p>
+    </div>
+
+    <div class="success-state" id="success">
+      <div class="success-icon">✓</div>
+      <h3>You're on the list.</h3>
+      <p>The Circles team will reach out within 48 hours with a custom setup plan for your space.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 Circles · Built on Gnosis Chain · Berlin ·
+  <a href="https://circles.gnosis.io" target="_blank" style="color:rgba(255,255,255,0.4);text-decoration:none;">circles.gnosis.io</a>
+</footer>
+
+<script>
+  let selectedType = '';
+
+  function selectType(btn, value) {
+    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedType = value;
+    document.getElementById('type-input').value = value;
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = document.getElementById('pilot-form');
+    const data = new FormData(form);
+    const payload = Object.fromEntries(data.entries());
+    payload.type = selectedType;
+    console.log('Lead captured:', payload);
+    // Replace with your actual endpoint:
+    // fetch('/api/leads', { method: 'POST', body: JSON.stringify(payload), headers: {'Content-Type':'application/json'} })
+    document.getElementById('form-wrap').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
